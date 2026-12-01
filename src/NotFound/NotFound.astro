@@ -1,0 +1,79 @@
+---
+import Icon from "~/components/Icon/Icon.astro";
+import TextLink from "~/features/terrace/TextLink.astro";
+
+// The 404 as the beach below the terrace (SandElement): Scott Sun's Sandboard, an empty stretch of sand to draw on, a
+// wave to smooth it again and a palm's shade over it. Its code is GPL-3.0 (sandboard/README.md).
+const COPY = {
+  eyebrow: "404 · Page not found",
+  heading: "This page went out with the tide.",
+  line: "Leave a line in the sand while you are here, or climb back up to the terrace.",
+  home: "Back to the terrace",
+  canvas:
+    "Sand to draw on. Drag to draw. With the keyboard the arrows move a finger, holding Space draws, the brackets change its size and R sends a wave to smooth the sand.",
+  booting: "One quiet moment.",
+  preparing: "Preparing the sand bed…",
+  reset: "Start again",
+  sound: "Sound",
+};
+const TOOL =
+  "flex cursor-pointer items-center terrace-meta whitespace-nowrap transition-opacity duration-200 hover:opacity-70 disabled:cursor-default disabled:opacity-40";
+---
+
+<bv-sand class="group/sand fixed inset-0 block overflow-hidden sand-ground text-brand-deep-teal" data-section-bg="light">
+  <canvas
+    tabindex="0"
+    role="img"
+    aria-label={COPY.canvas}
+    class="absolute inset-0 size-full cursor-crosshair touch-none outline-none select-none"
+    data-sand-canvas
+  ></canvas>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute top-0 left-0 hidden rounded-full border border-brand-deep-teal/60 group-data-keyboard/sand:block"
+    data-sand-cursor
+  ></span>
+  <div class="pointer-events-none absolute inset-x-0 top-0 flex h-60 items-center px-(--page-gutter) lg:h-105">
+    <a href="/" class="pointer-events-auto" aria-label="Bella Vista Antipaxos, the homepage">
+      <img src="/brand/logo/bella-vista-wordmark-deep-teal.svg" alt="" width="3000" height="760" class="h-auto w-110 lg:w-150" />
+    </a>
+  </div>
+
+  <div class="pointer-events-none absolute bottom-96 left-0 px-(--page-gutter) md:bottom-112 lg:bottom-32">
+    <h1>
+      <span class="block terrace-meta text-brand-deep-teal/80">{COPY.eyebrow}</span>
+      <span class="mt-12 block max-w-380 terrace-statement text-balance">{COPY.heading}</span>
+    </h1>
+    <p class="mt-10 max-w-300 terrace-small text-pretty text-brand-ink/90">{COPY.line}</p>
+    <TextLink href="/" class="pointer-events-auto mt-20">{COPY.home}</TextLink>
+  </div>
+
+  <div
+    class="absolute bottom-24 left-1/2 flex -translate-x-1/2 items-center gap-16 rounded-full sand-pill px-20 py-10 group-data-static/sand:hidden md:bottom-32"
+  >
+    <input type="range" hidden min="6" max="22" step="1" value="12" data-sand-finger />
+    <button type="button" class={TOOL} data-sand-reset>{COPY.reset}</button>
+    <span aria-hidden="true" class="h-16 w-px bg-brand-deep-teal/20"></span>
+    <button type="button" aria-pressed="true" aria-label={COPY.sound} class:list={[TOOL, "group/sound"]} data-sand-sound>
+      <Icon name="ph-speaker-simple-high" class="size-18 group-aria-[pressed=false]/sound:hidden" />
+      <Icon name="ph-speaker-simple-slash" class="hidden size-18 group-aria-[pressed=false]/sound:inline-flex" />
+    </button>
+  </div>
+
+  <div
+    hidden
+    aria-live="polite"
+    class="absolute inset-0 z-10 grid place-items-center sand-ground px-(--page-gutter) transition-opacity duration-700 data-ready:pointer-events-none data-ready:opacity-0"
+    data-sand-overlay
+  >
+    <div class="w-full max-w-600">
+      <p class="terrace-statement">{COPY.booting}</p>
+      <p class="mt-16 terrace-small text-brand-ink/70" data-sand-status>{COPY.preparing}</p>
+      <div class="mt-24 h-px w-full sand-loading"></div>
+    </div>
+  </div>
+</bv-sand>
+
+<script>
+  import "./SandElement";
+</script>
