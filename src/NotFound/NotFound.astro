@@ -2,8 +2,8 @@
 import Icon from "~/components/Icon/Icon.astro";
 import TextLink from "~/features/terrace/TextLink.astro";
 
-// The 404 as the beach below the terrace (SandElement): Scott Sun's Sandboard, an empty stretch of sand to draw on, a
-// wave to smooth it again and a palm's shade over it. Its code is GPL-3.0 (sandboard/README.md).
+// The 404 as the beach below the terrace (SandElement): Scott Sun's Sandboard (GPL-3.0, sandboard/README.md). Where WebGPU
+// will run, the quiet moment covers the page from its first paint (the inline script), so no words show and then go.
 const COPY = {
   eyebrow: "404 · Page not found",
   heading: "This page went out with the tide.",
@@ -72,6 +72,9 @@ const TOOL =
       <div class="mt-24 h-px w-full sand-loading"></div>
     </div>
   </div>
+  <script is:inline>
+    if ("gpu" in navigator) document.currentScript.previousElementSibling.hidden = false
+  </script>
 </bv-sand>
 
 <script>
