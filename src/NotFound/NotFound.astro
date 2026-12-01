@@ -1,21 +1,40 @@
 ---
 import Icon from "~/components/Icon/Icon.astro";
+import { pickCopy } from "~/features/i18n/page-copy";
 import TextLink from "~/features/terrace/TextLink.astro";
+import { withLocalePrefix } from "~/sanity/i18n";
 
 // The 404 as the beach below the terrace (SandElement): Scott Sun's Sandboard (GPL-3.0, sandboard/README.md). Where WebGPU
 // will run, the quiet moment covers the page from its first paint (the inline script), so no words show and then go.
-const COPY = {
-  eyebrow: "404 · Page not found",
-  heading: "This page went out with the tide.",
-  line: "Leave a line in the sand while you are here, or climb back up to the terrace.",
-  home: "Back to the terrace",
-  canvas:
-    "Sand to draw on. Drag to draw. With the keyboard the arrows move a finger, holding Space draws, the brackets change its size and R sends a wave to smooth the sand.",
-  booting: "One quiet moment.",
-  preparing: "Preparing the sand bed…",
-  reset: "Start again",
-  sound: "Sound",
-};
+const COPY = pickCopy(Astro.locals.locale, {
+  en: {
+    eyebrow: "404 · Page not found",
+    heading: "This page went out with the tide.",
+    line: "Leave a line in the sand while you are here, or climb back up to the terrace.",
+    home: "Back to the terrace",
+    homeLabel: "Bella Vista Antipaxos, the homepage",
+    canvas:
+      "Sand to draw on. Drag to draw. With the keyboard the arrows move a finger, holding Space draws, the brackets change its size and R sends a wave to smooth the sand.",
+    booting: "One quiet moment.",
+    preparing: "Preparing the sand bed…",
+    reset: "Start again",
+    sound: "Sound",
+  },
+  el: {
+    eyebrow: "404 · Η σελίδα δε βρέθηκε",
+    heading: "Αυτή η σελίδα έφυγε με την παλίρροια.",
+    line: "Αφήστε μια γραμμή στην άμμο όσο είστε εδώ, ή ανεβείτε ξανά στη βεράντα.",
+    home: "Πίσω στη βεράντα",
+    homeLabel: "Bella Vista Antipaxos, η αρχική σελίδα",
+    canvas:
+      "Άμμος για να ζωγραφίσετε. Σύρετε για να γράψετε. Με το πληκτρολόγιο, τα βελάκια κινούν ένα δάχτυλο, το Space πατημένο γράφει, οι αγκύλες αλλάζουν το μέγεθός του και το R στέλνει ένα κύμα που στρώνει την άμμο.",
+    booting: "Μια ήσυχη στιγμή.",
+    preparing: "Ετοιμάζουμε την άμμο",
+    reset: "Από την αρχή",
+    sound: "Ήχος",
+  },
+});
+const HOME = withLocalePrefix(Astro.locals.locale, "/");
 const TOOL =
   "flex cursor-pointer items-center terrace-meta whitespace-nowrap transition-opacity duration-200 hover:opacity-70 disabled:cursor-default disabled:opacity-40";
 ---
@@ -34,7 +53,7 @@ const TOOL =
     data-sand-cursor
   ></span>
   <div class="pointer-events-none absolute inset-x-0 top-0 flex h-60 items-center px-(--page-gutter) lg:h-105">
-    <a href="/" class="pointer-events-auto" aria-label="Bella Vista Antipaxos, the homepage">
+    <a href={HOME} class="pointer-events-auto" aria-label={COPY.homeLabel}>
       <img src="/brand/logo/bella-vista-wordmark-deep-teal.svg" alt="" width="3000" height="760" class="h-auto w-110 lg:w-150" />
     </a>
   </div>
@@ -45,7 +64,7 @@ const TOOL =
       <span class="mt-12 block max-w-380 terrace-statement text-balance">{COPY.heading}</span>
     </h1>
     <p class="mt-10 max-w-300 terrace-small text-pretty text-brand-ink/90">{COPY.line}</p>
-    <TextLink href="/" class="pointer-events-auto mt-20">{COPY.home}</TextLink>
+    <TextLink href={HOME} class="pointer-events-auto mt-20">{COPY.home}</TextLink>
   </div>
 
   <div
